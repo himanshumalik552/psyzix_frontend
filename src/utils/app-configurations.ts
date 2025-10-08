@@ -1,5 +1,5 @@
 
-export const defaultPassword = "newUser@2023";
+export const defaultPassword = "newUser@2025";
 
 const appKeyConfigs = () => {
     return {
