@@ -2,8 +2,8 @@ import { Alert as MuiAlert, type AlertProps } from '@mui/material';
 import Snackbar, { type SnackbarProps } from '@mui/material/Snackbar';
 import { styled } from '@mui/material/styles';
 import React, { Fragment, useContext } from "react";
-import { AppContext } from '../../App';
 import { type SnackBarInfo } from "../../utils/types";
+import { AppContext } from '../Admin/AdminApp';
 
 const StyledSnackbar = styled(Snackbar)<SnackbarProps>(() => ({
 

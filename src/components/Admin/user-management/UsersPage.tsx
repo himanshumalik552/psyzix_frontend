@@ -5,7 +5,6 @@ import { type TableRowProps } from '@mui/material/TableRow';
 import { useQuery } from '@tanstack/react-query';
 import * as React from 'react';
 import { useContext, useEffect, useState } from 'react';
-import { AppContext } from '../../../App';
 import { getData } from '../../../utils/ApiRequest';
 import { getLookupRolesUrl, getUsersUrl } from '../../../utils/apiUrls';
 import { queryOptions } from '../../../utils/app-configurations';
@@ -18,6 +17,7 @@ import DialogResetPassword from './DialogResetPassword';
 import DialogUpdateUser from './DialogUpdateUser';
 import DialogUpdateUserRole from './DialogUpdateUserRole';
 import UserTableToolbar, { UsersTableHead } from './UsersTableHead';
+import { AppContext } from '../AdminApp';
 
 const StyledTableRow = styled(TableRow)<TableRowProps>(() => ({
     '& :hover': {
@@ -26,14 +26,11 @@ const StyledTableRow = styled(TableRow)<TableRowProps>(() => ({
 }));
 
 export default function UsersPage() {
-
     const appContext = useContext(AppContext);
     const { state, dispatch } = appContext;
     const { token } = state;
     const users = state.users;
-
     const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
-
     const [order, setOrder] = React.useState<Order>('asc');
     const [orderBy, setOrderBy] = React.useState<keyof User>('firstName');
     const [selected, setSelected] = React.useState<readonly string[]>([]);

@@ -4,7 +4,7 @@ import Link from '@mui/material/Link';
 import Stack, { type StackProps } from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import { useContext, type JSX } from 'react';
-import { AppContext } from '../../../App';
+import { AppContext } from '../AdminApp';
 
 const StyledStack = styled(Stack)<StackProps>(({ theme }) => ({
     marginLeft: theme.spacing(1),

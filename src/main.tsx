@@ -4,13 +4,16 @@ import './index.css'
 import App from './App.tsx'
 import { ThemeProvider } from '@mui/material'
 import baseTheme from './themes/baseTheme.ts'
+import { BrowserRouter } from 'react-router-dom'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-      <ThemeProvider theme={baseTheme}>
-            <Suspense fallback={null}>
-                <App />
-            </Suspense>
-        </ThemeProvider >
+      <BrowserRouter>
+        <ThemeProvider theme={baseTheme}>
+              <Suspense fallback={null}>
+                  <App />
+              </Suspense>
+          </ThemeProvider >
+      </BrowserRouter>
   </StrictMode>,
 )

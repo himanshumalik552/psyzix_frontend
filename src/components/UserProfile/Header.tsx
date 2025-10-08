@@ -1,16 +1,17 @@
-import { 
-  AppBar, 
-  Toolbar, 
-  Typography, 
-  Button, 
-  Box, 
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Box,
   Container,
   IconButton,
   useTheme,
   useMediaQuery,
   Avatar
 } from "@mui/material";
-import { Person, Home, QrCode } from "@mui/icons-material";
+import { Person, Home, QrCode, AdminPanelSettings } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   currentView: 'landing' | 'form' | 'profile';
@@ -21,31 +22,36 @@ interface HeaderProps {
 export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const navigate = useNavigate();
+
+  const handleAdminClick = () => {
+    navigate('/admin');
+  };
 
   return (
-    <AppBar 
-      position="static" 
-      elevation={0} 
-      sx={{ 
-        bgcolor: 'white', 
-        borderBottom: 1, 
+    <AppBar
+      position="static"
+      elevation={0}
+      sx={{
+        bgcolor: 'white',
+        borderBottom: 1,
         borderColor: 'divider',
         py: 1
       }}
     >
       <Container maxWidth="xl">
         <Toolbar sx={{ justifyContent: 'space-between', py: 1 }}>
-          <Box 
-            sx={{ 
-              display: 'flex', 
-              alignItems: 'center', 
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
               gap: 2,
               cursor: 'pointer'
             }}
             onClick={() => onNavigate('landing')}
           >
-            <Avatar 
-              sx={{ 
+            <Avatar
+              sx={{
                 bgcolor: 'primary.main',
                 width: 40,
                 height: 40
@@ -53,11 +59,11 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
             >
               <QrCode />
             </Avatar>
-            <Typography 
-              variant="h5" 
-              component="h1" 
-              sx={{ 
-                color: 'text.primary', 
+            <Typography
+              variant="h5"
+              component="h1"
+              sx={{
+                color: 'text.primary',
                 fontWeight: 700,
                 background: 'linear-gradient(45deg, #1976d2 30%, #42a5f5 90%)',
                 WebkitBackgroundClip: 'text',
@@ -100,6 +106,17 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                     <Person />
                   </IconButton>
                 )}
+                <IconButton
+                  onClick={handleAdminClick}
+                  color="default"
+                  sx={{
+                    '&:hover': {
+                      bgcolor: 'grey.100'
+                    }
+                  }}
+                >
+                  <AdminPanelSettings />
+                </IconButton>
               </>
             ) : (
               <>
@@ -107,7 +124,7 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                   variant={currentView === 'landing' ? 'contained' : 'text'}
                   onClick={() => onNavigate('landing')}
                   startIcon={<Home />}
-                  sx={{ 
+                  sx={{
                     textTransform: 'none',
                     fontWeight: 500,
                     px: 3
@@ -121,7 +138,7 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                     variant={currentView === 'profile' ? 'contained' : 'text'}
                     onClick={() => onNavigate('profile')}
                     startIcon={<Person />}
-                    sx={{ 
+                    sx={{
                       textTransform: 'none',
                       fontWeight: 500,
                       px: 3
@@ -134,7 +151,7 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                 <Button
                   variant="outlined"
                   onClick={() => onNavigate('form')}
-                  sx={{ 
+                  sx={{
                     textTransform: 'none',
                     fontWeight: 500,
                     px: 3,
@@ -142,6 +159,19 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                   }}
                 >
                   {hasProfile ? 'Edit Profile' : 'Get Started'}
+                </Button>
+                <Button
+                  variant="text"
+                  onClick={handleAdminClick}
+                  startIcon={<AdminPanelSettings />}
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: 500,
+                    px: 3,
+                    ml: 1
+                  }}
+                >
+                  Admin
                 </Button>
               </>
             )}

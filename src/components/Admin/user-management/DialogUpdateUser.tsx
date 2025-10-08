@@ -4,11 +4,11 @@ import {type DialogProps } from '@mui/material/Dialog';
 import { styled, useTheme } from '@mui/material/styles';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppContext } from '../../../App';
 import { putData } from '../../../utils/ApiRequest';
 import { updateUserUrl } from '../../../utils/apiUrls';
 import { type User } from '../../../utils/types';
 import CancelButton from '../../common/CancelButton';
+import { AppContext } from '../AdminApp';
 
 const StyledDialog = styled(Dialog)<DialogProps>(({ theme }) => ({
     '& .MuiTextField-root, .MuiTypography-root': {
@@ -28,7 +28,6 @@ export default function DialogUpdateUser(props: DialogUpdateUserProps) {
     const { user, open, setOpen } = props;
     const theme = useTheme();
     const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-
     const appContext = useContext(AppContext);
     const { state, dispatch } = appContext;
     const { token, users } = state;

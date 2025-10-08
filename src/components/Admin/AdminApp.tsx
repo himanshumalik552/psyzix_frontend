@@ -1,7 +1,6 @@
 import { Box } from "@mui/material";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { Fragment, useEffect, useReducer, useState } from 'react';
-import "./App.css";
 import type { AppContextType } from "../../utils/types";
 import { appReducer, initialAppState } from "../../utils/appState";
 import { getToken, hasValidToken } from "../../utils/auth-functions";
@@ -10,7 +9,6 @@ import HomePage from "./AdminHome/HomePage";
 import NavBar from "./navigation/NavBar";
 import Login from "./authorization/Login";
 import SnackBar from "../common/SnackBar";
-import Footer from "../common/Footer";
 
 
 // Creating context for app state management
@@ -20,7 +18,7 @@ export const AppContext = React.createContext<AppContextType>({
 });
 export const queryClient = new QueryClient();
 
-export default function App() {
+export default function AdminApp() {
 
     const [state, dispatch] = useReducer(appReducer, initialAppState);
     const { token, selectedPage } = state;
@@ -54,7 +52,6 @@ export default function App() {
                         <Box>
                             <NavBar />
                             {getPageLoggedIn()}
-                            <Footer />
                         </Box>}
                     <SnackBar />
                 </AppContext.Provider>

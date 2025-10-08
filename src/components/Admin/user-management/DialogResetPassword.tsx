@@ -4,12 +4,12 @@ import { type DialogProps } from '@mui/material/Dialog';
 import { styled, useTheme } from '@mui/material/styles';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppContext } from '../../../App';
 import { patchData } from '../../../utils/ApiRequest';
 import { resetPasswordUrl } from '../../../utils/apiUrls';
 import { defaultPassword } from '../../../utils/app-configurations';
 import { type User } from '../../../utils/types';
 import CancelButton from '../../common/CancelButton';
+import { AppContext } from '../AdminApp';
 
 const StyledDialog = styled(Dialog)<DialogProps>(({ theme }) => ({
     '& .MuiTextField-root, .MuiTypography-root': {

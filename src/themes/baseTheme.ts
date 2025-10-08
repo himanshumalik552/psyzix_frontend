@@ -3,15 +3,6 @@ import { createTheme } from '@mui/material/styles'
 // documentation using a theme: https://mui.com/styles/advanced/ (makestyles is the most easy one.)
 
 const baseTheme = createTheme({
-  //overrides: {
-  //  MuiTableRow: {
-  //    root: {
-  //      '&.Mui-selected': {
-  //        backgroundColor: "rgb(236 255 252)"
-  //      }
-  //    }
-  //  }
-  //},
   palette: {
     background: {
       default: '#F5F7FA',
@@ -37,21 +28,11 @@ const baseTheme = createTheme({
       light: '#5FB9AA',
       main: '#2AA18D'
     },
-    //tertiary: {
-    //  contrastText: '#fff',
-    //  light: '#F3775C',
-    //  main: '#F26849'
-    //},
     text: {
       disabled: 'rgba(0, 0, 0, 0.38)',
       primary: '#2A3448',
       secondary: 'rgba(42, 52, 72, 1)',
     },
-    //warn: {
-    //  red: '#9F0000',
-    //  hover: '#800000',
-    //  green: '#009200',
-    //},
   },
   typography: {
     h1: {

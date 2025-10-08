@@ -5,13 +5,13 @@ import { styled } from '@mui/material/styles';
 import { useQuery } from '@tanstack/react-query';
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { AppContext } from "../../../App";
 import { getData } from "../../../utils/ApiRequest";
 import { getLookupStatusUrl, getUserUrl } from "../../../utils/apiUrls";
 import { queryOptions } from "../../../utils/app-configurations";
 import { dataFetchKeys } from "../../../utils/app-constants";
 import { type Status, type User } from "../../../utils/types";
 import SkeletonWaitingTable from "../../common/WaitingSkeleton";
+import { AppContext } from "../AdminApp";
 
 const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
     marginTop: theme.spacing(8),

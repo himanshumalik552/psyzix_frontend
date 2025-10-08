@@ -12,7 +12,7 @@ import { styled } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import * as React from 'react';
 import { Fragment } from 'react';
-import { AppContext, queryClient } from '../../App';
+import { AppContext , queryClient} from '../Admin/AdminApp';
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
     '& .MuiAvatar-root': {

@@ -12,15 +12,14 @@ import { styled } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppContext } from '../../../App';
 import { postData } from '../../../utils/ApiRequest';
 import { loginUrl } from '../../../utils/apiUrls';
 //import { postData } from '../../utils/ApiRequest';
 //import { loginUrl } from '../../utils/apiUrls';
 import { setToken } from '../../../utils/auth-functions';
 import { type AuthToken } from '../../../utils/types';
-import Footer from '../../common/Footer';
 import { appConfigurations } from '../../../utils/app-configurations';
+import { AppContext } from '../AdminApp';
 
 const StyledGrid = styled(Grid)<GridProps>(({ theme }) => ({
     wpaddingLeft: theme.spacing(2),
@@ -216,7 +215,6 @@ export default function Login(props: LoginProps) {
                     {isBusy && <CircularProgress color="primary" size={30} />}
                 </Button>
             </StyledGrid>
-            <Footer />
         </Fragment>
     );
 }

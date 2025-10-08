@@ -8,11 +8,11 @@ import { type AppBarProps } from '@mui/material/AppBar';
 import { styled } from '@mui/material/styles';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppContext } from '../../../App';
 import DialogChangePassword from '../user/DialogChangePassword';
 import DialogUpdateUserProfile from '../user/DialogUpdateUserProfile';
 import BadgeAvatars from './BadgeAvatars';
 import NavBreadcrumbs from './NavBreadcrumbs';
+import { AppContext } from '../AdminApp';
 
 const StyledAppBar = styled(AppBar)<AppBarProps>(({ theme }) => ({
     paddingLeft: theme.spacing(3),

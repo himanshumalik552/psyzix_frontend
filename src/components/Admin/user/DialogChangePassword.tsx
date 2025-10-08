@@ -6,10 +6,10 @@ import {type DialogProps } from '@mui/material/Dialog';
 import { styled, useTheme } from '@mui/material/styles';
 import { Fragment, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppContext } from '../../../App';
 import { patchData } from '../../../utils/ApiRequest';
 import { changePasswordUrl } from '../../../utils/apiUrls';
 import CancelButton from '../../common/CancelButton';
+import { AppContext } from '../AdminApp';
 
 const StyledDialog = styled(Dialog)<DialogProps>(({ theme }) => ({
     '& .MuiTypography-root, .MuiOutlinedInput-root': {
@@ -28,11 +28,9 @@ export default function DialogChangePassword(props: DialogChangePasswordProps) {
     const { open, setOpen } = props;
     const theme = useTheme();
     const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-
     const appContext = useContext(AppContext);
     const { state, dispatch } = appContext;
     const { token, currentUser } = state;
-
     const email = currentUser?.email || "";
     const [newPassword, setNewPassword] = useState("");
     const [oldPassword, setOldPassword] = useState("");

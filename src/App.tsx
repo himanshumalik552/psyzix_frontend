@@ -1,97 +1,25 @@
 import { useState, useEffect } from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline, Box } from '@mui/material';
 import { initialProfile, type UserProfile } from './utils/types';
-import { LandingPage } from './components/UserProfile/LandingPage';
+import { LandingPage as UserLandingPage } from './components/UserProfile/LandingPage';
 import { ProfileForm } from './components/UserProfile/ProfileForm';
 import { ProfileDisplay } from './components/UserProfile/ProfileDisplay';
 import { Header } from './components/UserProfile/Header';
-import { Footer } from './components/UserProfile/Footer';
 import { SnackbarProvider } from 'notistack';
+import { Routes, Route, useNavigate } from 'react-router-dom';
+import AdminLandingPage from './components/Admin/LandingPages/LandingPage';
+import AdminLogin from './components/Admin/authorization/Login';
+import AdminApp from './components/Admin/AdminApp';
+import AdminProtectedRoute from './components/Admin/authorization/AdminProtectedRoute';
 
 type View = 'landing' | 'form' | 'profile';
 
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1976d2',
-      light: '#42a5f5',
-      dark: '#1565c0',
-    },
-    secondary: {
-      main: '#dc004e',
-    },
-    background: {
-      default: '#f5f5f5',
-      paper: '#ffffff',
-    },
-  },
-  typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-    h1: {
-      fontSize: '2.5rem',
-      fontWeight: 500,
-      lineHeight: 1.2,
-    },
-    h2: {
-      fontSize: '2rem',
-      fontWeight: 500,
-      lineHeight: 1.3,
-    },
-    h3: {
-      fontSize: '1.75rem',
-      fontWeight: 500,
-      lineHeight: 1.3,
-    },
-    h4: {
-      fontSize: '1.5rem',
-      fontWeight: 500,
-      lineHeight: 1.4,
-    },
-    h5: {
-      fontSize: '1.25rem',
-      fontWeight: 500,
-      lineHeight: 1.4,
-    },
-    h6: {
-      fontSize: '1rem',
-      fontWeight: 500,
-      lineHeight: 1.5,
-    },
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          textTransform: 'none',
-          borderRadius: 8,
-        },
-      },
-    },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12,
-          boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
-        },
-      },
-    },
-    MuiTextField: {
-      styleOverrides: {
-        root: {
-          '& .MuiOutlinedInput-root': {
-            borderRadius: 8,
-          },
-        },
-      },
-    },
-  },
-});
 
 export default function App() {
   const [currentView, setCurrentView] = useState<View>('landing');
   const [profile, setProfile] = useState<UserProfile>(initialProfile);
   const [hasProfile, setHasProfile] = useState(false);
+  const navigate = useNavigate();
 
   // Load profile from localStorage on component mount
   useEffect(() => {
@@ -120,57 +48,34 @@ export default function App() {
 
   const handleStartProfile = () => {
     setCurrentView('form');
+    navigate('/user/form');
   };
 
   const handleViewProfile = () => {
     setCurrentView('profile');
+    navigate('/user/profile');
   };
 
   const handleEditProfile = () => {
     setCurrentView('form');
+    navigate('/user/form');
   };
 
   const handleCompleteProfile = () => {
     setHasProfile(true);
     setCurrentView('profile');
+    navigate('/user/profile');
   };
 
   const handleNavigate = (view: View) => {
     setCurrentView(view);
-  };
-
-  const renderCurrentView = () => {
-    switch (currentView) {
-      case 'landing':
-        return (
-          <LandingPage
-            onStartProfile={handleStartProfile}
-            onViewProfile={handleViewProfile}
-            hasProfile={hasProfile}
-          />
-        );
-      case 'form':
-        return (
-          <ProfileForm
-            profile={profile}
-            updateProfile={updateProfile}
-            onComplete={handleCompleteProfile}
-          />
-        );
-      case 'profile':
-        return (
-          <ProfileDisplay
-            profile={profile}
-            onEdit={handleEditProfile}
-          />
-        );
-      default:
-        return null;
-    }
+    if (view === 'landing') navigate('/');
+    if (view === 'form') navigate('/user/form');
+    if (view === 'profile') navigate('/user/profile');
   };
 
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <CssBaseline />
       <SnackbarProvider maxSnack={3} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
@@ -181,12 +86,34 @@ export default function App() {
           />
           
           <Box component="main" sx={{ flexGrow: 1 }}>
-            {renderCurrentView()}
+            <Routes>
+              <Route path="/" element={
+                <UserLandingPage
+                  onStartProfile={handleStartProfile}
+                  onViewProfile={handleViewProfile}
+                  hasProfile={hasProfile}
+                />
+              } />
+              <Route path="/user/form" element={
+                <ProfileForm
+                  profile={profile}
+                  updateProfile={updateProfile}
+                  onComplete={handleCompleteProfile}
+                />
+              } />
+              <Route path="/user/profile" element={
+                <ProfileDisplay
+                  profile={profile}
+                  onEdit={handleEditProfile}
+                />
+              } />
+              <Route path="/admin" element={<AdminLandingPage />} />
+              <Route path="/admin/login" element={<AdminLogin setAuthenticated={() => {}} />} />
+              <Route path="/admin/dashboard/*" element={<AdminProtectedRoute ><AdminApp /></AdminProtectedRoute>} /> {/* Nested routes for Admin */}
+            </Routes>
           </Box>
-          
-          <Footer />
         </Box>
       </SnackbarProvider>
-    </ThemeProvider>
+    </>
   );
 }

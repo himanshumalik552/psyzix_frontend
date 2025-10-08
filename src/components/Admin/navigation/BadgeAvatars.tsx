@@ -3,7 +3,7 @@ import Badge from '@mui/material/Badge';
 import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import { useContext } from 'react';
-import { AppContext } from '../../../App';
+import { AppContext } from '../AdminApp';
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
     '& .MuiBadge-badge': {
