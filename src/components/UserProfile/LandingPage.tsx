@@ -21,7 +21,7 @@ interface LandingPageProps {
   onViewProfile: () => void;
   hasProfile: boolean;
 }
-
+// Some sectoin is come from the original code, but we decided to remove it.
 export function LandingPage({ onStartProfile, onViewProfile, hasProfile }: LandingPageProps) {
   return (
     <Box>
@@ -54,54 +54,54 @@ export function LandingPage({ onStartProfile, onViewProfile, hasProfile }: Landi
         variant="gradient"
       />
 
-      {/* Core Features Section */}
-      <FeaturesSection
+   
+      {/* <FeaturesSection
         features={features.slice(0, 6)}
         title="Everything You Need for Professional Networking"
         subtitle="Powerful features designed to help you build meaningful professional connections and showcase your expertise in the digital world."
         showCategories={false}
         columns={{ xs: 1, sm: 2, md: 3, lg: 3 }}
-      />
+      /> */}
 
       {/* How It Works Section */}
-      <ProcessSection
+      {/* <ProcessSection
         steps={processSteps}
         title="Get Started in 3 Simple Steps"
         backgroundColor="grey.50"
         imageUrl="https://images.unsplash.com/photo-1758873268589-413ef80c2fa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBuZXR3b3JraW5nJTIwbW9iaWxlJTIwYXBwfGVufDF8fHx8MTc1OTgyOTI0OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
         imageAlt="Mobile app networking"
-      />
+      /> */}
 
       {/* Advanced Features Section */}
-      <FeaturesSection
+      {/* <FeaturesSection
         features={additionalFeatures}
         title="Advanced Features"
         subtitle="Take your networking to the next level with cutting-edge technology and AI-powered tools."
         backgroundColor="transparent"
         showCategories={true}
         columns={{ xs: 1, sm: 2, md: 3, lg: 3 }}
-      />
+      /> */}
 
       {/* Testimonials Section */}
-      <TestimonialsSection
+      {/* <TestimonialsSection
         testimonials={testimonials.slice(0, 6)}
         title="What Our Users Say"
         subtitle="Join thousands of professionals who've transformed their networking game"
         backgroundColor="transparent"
         showRatings={true}
         columns={{ xs: 1, sm: 2, md: 3, lg: 3 }}
-      />
+      /> */}
 
       {/* Pricing Section */}
-      <PricingSection
+      {/* <PricingSection
         plans={pricingPlans}
         title="Choose Your Plan"
         subtitle="Start free and upgrade as you grow your network"
         backgroundColor="grey.50"
-      />
+      /> */}
 
       {/* CTA Section */}
-      <CTASection
+      {/* <CTASection
         title="Ready to Transform Your Networking?"
         description="Join thousands of professionals who are already using digital cards to make meaningful connections and grow their network."
         primaryCTA={{
@@ -113,7 +113,7 @@ export function LandingPage({ onStartProfile, onViewProfile, hasProfile }: Landi
           action: () => console.log('Demo clicked')
         }}
         benefits={benefits}
-      />
+      /> */}
     </Box>
   );
 }

@@ -70,7 +70,7 @@ export function Header({ currentView, onNavigate, hasProfile }: HeaderProps) {
                 WebkitTextFillColor: 'transparent'
               }}
             >
-              DigitalCard Pro
+              PsyZilla
             </Typography>
           </Box>
           

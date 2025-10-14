@@ -1,7 +1,5 @@
 import { createTheme } from '@mui/material/styles'
 
-// documentation using a theme: https://mui.com/styles/advanced/ (makestyles is the most easy one.)
-
 const baseTheme = createTheme({
   palette: {
     background: {
@@ -73,9 +71,6 @@ const baseTheme = createTheme({
       fontSize: '14px',
       fontWeight: 400
     },
-    fontFamily: [
-      'Roboto' // google fonts Barlow
-    ].join(',')
   }
 })
 export default baseTheme
